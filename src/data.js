@@ -8327,6 +8327,40 @@ var loomians = {
         }
     },
 
+    palmtry: {
+        name: "Palmtry",
+        types: ["Basic"],
+        otherForms: ["Palmtry-Awakened"],
+        weight: 8,
+        height: 40,
+        baseStats: {
+            hp: 120,
+            attack: 75,
+            defense: 85,
+            attackR: 80,
+            defenseR: 85,
+            speed: 40
+        }
+    },
+
+    'palmtry-awakened': {
+        name: "Palmtry-Awakened",
+        types: ["Basic", "Light"],
+        baseSpecies: "Palmtry",
+        ability: "Primer",
+        item: "Palmtry Hand",
+        weight: 16,
+        height: 70,
+        baseStats: {
+            hp: 120,
+            attack: 90,
+            defense: 105,
+            attackR: 105,
+            defenseR: 105,
+            speed: 65
+        }
+    },
+
     mintiger: {
         name: "Mintiger",
         types: ["Basic", "Food"],
@@ -10210,6 +10244,27 @@ var moves = {
         mr: "Magic",
         mr1: "Ranged Attack",
         mr2: "Ranged Defense"
+    },
+
+    paintSplatter: {
+        name: "Pirouette",
+        power: 20,
+        accuracy: 100,
+        type: "Basic",
+        mr: "Magic",
+        mr1: "Ranged Attack",
+        mr2: "Ranged Defense"
+    },
+
+    fingerPaint: {
+        name: "Finger Paint",
+        power: 80,
+        accuracy: 100,
+        type: "Basic",
+        mr: "Magic",
+        mr1: "Ranged Attack",
+        mr2: "Ranged Defense",
+        typeModifier: { type: "Basic", modifier: 2 }
     },
 
     climateShot: {
@@ -16536,7 +16591,8 @@ var abilities = ["Adipose", "Air Current", "Anti-Paralysis", "Apathetic", "Appar
                  "Ultimate Revival", "Sky Deity", "Mistle Kiss", "Evergreen Halo", "Stormfrost", "Cold Circuit", "Sugarsick", "Opposite Day", "Incitement", "Sweet Treat", "Hazardous", "Winter's Blessing", "Luminance", "Static Startle", "Soilbreaker", "Irrigate",
                  "Faeriebloom", "Faerie Sanctuary", "Thermal Uplift", "Ceasing Light", "Stalwart", "Grave Scrambler", "Siege", "Siegebreaker", "King's Edict", "Slipstream", "Slippery Surface", "Flowbreaker", "Cave Dweller", "Resonance", "Nightstalker", "Umbral Hunger",
                  "Natural Calamity", "Fortuna", "Flow State", "Dishonest", "Salt Safeguard", "Survival Instinct", "Fixation", "Wildfire", "Daybreak", "Nightfall", "Sunbask", "Moonbask", "Incubate", "From the Ashes", "Ripening", "Juicy", "Sulfur Soul", "Inert",
-                 "Ancient Instinct", "Atavism", "Lunar Eclipse", "Sealkeeper", "Mother's Resolve", "Night Prowler", "Evil Orb", "Gatekeeper", "Three Heads", "Firefighter", "Mana Pool", "Sweet Lure", "Breaking Point", "Food Frenzy", "Spirit Collector"];
+                 "Ancient Instinct", "Atavism", "Lunar Eclipse", "Sealkeeper", "Mother's Resolve", "Night Prowler", "Evil Orb", "Gatekeeper", "Three Heads", "Firefighter", "Mana Pool", "Sweet Lure", "Breaking Point", "Food Frenzy", "Spirit Collector", "Masterpiece",
+                 "Primer"];
 
 var typeModAbilities = {
     adipose: {
@@ -16801,4 +16857,4 @@ for (let doo in loomians) {
 
 var sets = [];
 
-var changelog = "Purrundle, Gummeye, and Wickandle lines added. Updated set imports to be easier to read and share with others. Added a forms selection to those applicable.";
+var changelog = "Palmtry and its awakening added.";

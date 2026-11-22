@@ -473,11 +473,11 @@ function toggleDarkMode() {
 function load() {
     loadDropdowns();
     if (document.cookie != "") {
-        let seenChangelongCookie = getCookie("changelog2").substring(11);
+        let seenChangelongCookie = getCookie("changelog1").substring(11);
         let darkModeCookie = getCookie("darkMode").substring(9);
         if (seenChangelongCookie != "true") {
             alert(changelog);
-            document.cookie = "changelog2=true";
+            document.cookie = "changelog1=true";
         }
         if (darkModeCookie == "true") {
             darkMode.click();
@@ -532,8 +532,8 @@ function saveCookie() {
 
     localStorage.setItem("setData", btoa(encoded));
 
-    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
-    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
+    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
+    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
 
     if (darkMode.checked) {
         document.cookie = "darkMode=true; expires=Mon, 1 Jan 2028 12:00:00 UTC"
@@ -748,14 +748,14 @@ function update(updatePower = false, updateBaseStats = false) {
     }
 
     if (abilityDropdown1.value == "Mental Momentum" || abilityDropdown1.value == "Chanting" || abilityDropdown1.value == "Split" || abilityDropdown1.value == "Firestarter" ||
-        abilityDropdown1.value == "Last Stand" || abilityDropdown1.value == "Cauldron Stew" || abilityDropdown1.value == "Spirit Collector") repeating1.style.display = "inline";
+        abilityDropdown1.value == "Last Stand" || abilityDropdown1.value == "Cauldron Stew" || abilityDropdown1.value == "Spirit Collector" || abilityDropdown1.value == "Masterpiece") repeating1.style.display = "inline";
     else {
         repeating1.style.display = "none";
         repeating1.value = 0;
     }
 
     if (abilityDropdown2.value == "Mental Momentum" || abilityDropdown2.value == "Chanting" || abilityDropdown2.value == "Split" || abilityDropdown2.value == "Firestarter" ||
-        abilityDropdown2.value == "Last Stand" || abilityDropdown2.value == "Cauldron Stew" || abilityDropdown2.value == "Spirit Collector") repeating2.style.display = "inline";
+        abilityDropdown2.value == "Last Stand" || abilityDropdown2.value == "Cauldron Stew" || abilityDropdown2.value == "Spirit Collector" || abilityDropdown2.value == "Masterpiece") repeating2.style.display = "inline";
     else {
         repeating2.style.display = "none";
         repeating2.value = 0;
@@ -1028,23 +1028,23 @@ function loadSets(onlyFirst = false, onlySecond = false, formChange = false) {
         let label1 = document.getElementById("formsLabel1");
         let forms1 = document.getElementById("forms1");
 
-        level1.value = levelCheck.value.split(' ')[1];
-        stars1.value = set1.stars;
-
         if (!formChange) {
+            level1.value = levelCheck.value.split(' ')[1];
+            stars1.value = set1.stars;
+
             $("#moveOne1").val(set1.moves.move1);
             $("#moveTwo1").val(set1.moves.move2);
             $("#moveThree1").val(set1.moves.move3);
             $("#moveFour1").val(set1.moves.move4);
-        } 
 
-        helmet1.value = set1.helmet;
-        amulet1.value = set1.amulet;
-        artifact1.value = set1.artifact;
-        posNat1.value = (set1.posNature == undefined ? "none" : set1.posNature);
-        negNat1.value = (set1.negNature == undefined ? "none" : set1.negNature);
-        nat1Mod1.value = set1.mod1;
-        nat2Mod1.value = set1.mod2;
+            helmet1.value = set1.helmet;
+            amulet1.value = set1.amulet;
+            artifact1.value = set1.artifact;
+            posNat1.value = (set1.posNature == undefined ? "none" : set1.posNature);
+            negNat1.value = (set1.negNature == undefined ? "none" : set1.negNature);
+            nat1Mod1.value = set1.mod1;
+            nat2Mod1.value = set1.mod2;
+        }
         abilityDropdown1.value = (set1.ability == undefined ? "none" : set1.ability);
         if (firstLoom.ability) {
             abilityDropdown1.value = firstLoom.ability;
@@ -1130,23 +1130,23 @@ function loadSets(onlyFirst = false, onlySecond = false, formChange = false) {
         let label2 = document.getElementById("formsLabel2");
         let forms2 = document.getElementById("forms2");
 
-        level2.value = levelCheck.value.split(' ')[1];
-        stars2.value = set2.stars;
-
         if (!formChange) {
+            level2.value = levelCheck.value.split(' ')[1];
+            stars2.value = set2.stars;
+
             $("#moveOne2").val(set2.moves.move1);
             $("#moveTwo2").val(set2.moves.move2);
             $("#moveThree2").val(set2.moves.move3);
             $("#moveFour2").val(set2.moves.move4);
-        }
 
-        helmet2.value = set2.helmet;
-        amulet2.value = set2.amulet;
-        artifact2.value = set2.artifact;
-        posNat2.value = (set2.posNature == undefined ? "none" : set2.posNature);
-        negNat2.value = (set2.negNature == undefined ? "none" : set2.negNature);
-        nat1Mod2.value = set2.mod1;
-        nat2Mod2.value = set2.mod2;
+            helmet2.value = set2.helmet;
+            amulet2.value = set2.amulet;
+            artifact2.value = set2.artifact;
+            posNat2.value = (set2.posNature == undefined ? "none" : set2.posNature);
+            negNat2.value = (set2.negNature == undefined ? "none" : set2.negNature);
+            nat1Mod2.value = set2.mod1;
+            nat2Mod2.value = set2.mod2;
+        }
         abilityDropdown2.value = (set2.ability == undefined ? "none" : set2.ability);
         if (secondLoom.ability) {
             abilityDropdown2.value = secondLoom.ability;
@@ -2582,6 +2582,8 @@ function detailedReport() {
     let tempHealth = "";
     let firstLoom = loomians[pokeDropdown1.value.toLowerCase()];
     let secondLoom = loomians[pokeDropdown2.value.toLowerCase()];
+    let forms1 = document.getElementById("forms1");
+    let forms2 = document.getElementById("forms2");
     let level = level1.value;
     let hp;
     let ice = iceTrap2.checked;
@@ -2647,6 +2649,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+        forms2 = document.getElementById("forms1");
         level = level2.value;
         ice = iceTrap1.checked;
         pylons = pylon1.checked;
@@ -2669,6 +2673,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+        forms2 = document.getElementById("forms1");
         level = level2.value;
         ice = iceTrap1.checked;
         pylons = pylon1.checked;
@@ -2691,6 +2697,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+        forms2 = document.getElementById("forms1");
         level = level2.value;
         ice = iceTrap1.checked;
         pylons = pylon1.checked;
@@ -2713,6 +2721,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+        forms2 = document.getElementById("forms1");
         level = level2.value;
         ice = iceTrap1.checked;
         pylons = pylon1.checked;
@@ -2723,6 +2733,10 @@ function detailedReport() {
         gen = gender2.value;
         primalRage = primalRage2.checked;
     }
+    let firstName = firstLoom.name;
+    let secondName = secondLoom.name;
+    if (findFormList(forms1, firstName)) firstName = forms1.value;
+    if (findFormList(forms2, secondName)) secondName = forms2.value;
     let item = (second ? item1.value : item2.value);
     let ability = (second ? abilities.find((x) => x == abilityDropdown1.value) : abilities.find((x) => x == abilityDropdown2.value));
     let abilitys = (second ? abilities.find((x) => x == abilityDropdown2.value) : abilities.find((x) => x == abilityDropdown1.value));
@@ -3007,8 +3021,8 @@ function detailedReport() {
     possibleDmg.pop();
     let possibleDmgStr = "Possible Damage Amounts: (" + displayDamage(possibleArray) + ")";
     let critStr = (crit == true ? " Crit " : "");
-    let str = tempAtk + stuffUsed.item1 + stuffUsed.ability1 + statStr + " " + firstLoom.name + " " + critStr + move.name + stuffUsed.extra1 + " vs. " + tempHealth +
-        tempDef + stuffUsed.item2 + stuffUsed.ability2 + stuffUsed.extra2 + statStr2 + " " + secondLoom.name + stuffUsed.weather + ": " + possibleDmg2 + "-" + possibleDmg3 + " (" + lowerPercent + " - " + upperPercent + "%) -- ";
+    let str = tempAtk + stuffUsed.item1 + stuffUsed.ability1 + statStr + " " + firstName + " " + critStr + move.name + stuffUsed.extra1 + " vs. " + tempHealth +
+        tempDef + stuffUsed.item2 + stuffUsed.ability2 + stuffUsed.extra2 + statStr2 + " " + secondName + stuffUsed.weather + ": " + possibleDmg2 + "-" + possibleDmg3 + " (" + lowerPercent + " - " + upperPercent + "%) -- ";
 
     let hazardStr = adjustHP(firstLoom, secondLoom, move, hp, selfHP, item, ability, currStatus, second, turnCount, false, true)[1];
 
@@ -3878,6 +3892,13 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         stuffUsed.extra1 += " (" + Math.min(repeat, 10) + " fainted)";
     }
 
+    if (ability1 == "Masterpiece") {
+        let chanting = Math.min((1 + 0.1 * (repeat)), 1.5);
+        multi *= chanting;
+        stuffUsed.ability1 = ability1;
+        stuffUsed.extra1 += " (" + Math.min(repeat, 5) + " different " + (repeat == 1 ? "move)" : "moves)");
+    }
+
     if (ability1 == "Cauldron Stew") {
         let chanting = Math.min((1 + 0.1 * (repeat)), 1.3);
         multi *= chanting;
@@ -4219,6 +4240,14 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     multi = 1;
 
     //STAB ---------------------------------
+
+    if (ability2 == "Primer" && move.contact) {
+        if (!withoutSlapDown) {
+            types1.primary = "Basic";
+            types1.secondary = "None";
+        }
+        stuffUsed.ability2 = ability2;
+    }
 
     if (isStab(types1, { type: tempType }) && ability1 == "Routine") {
         multi *= 2;
