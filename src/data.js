@@ -9754,6 +9754,72 @@ var loomians = {
         }
     },
 
+    lackaluv: {
+        name: "Lackaluv",
+        types: ["Spirit"],
+        finalEvo: false,
+        weight: 1,
+        height: 12,
+        baseStats: {
+            hp: 65,
+            attack: 40,
+            defense: 55,
+            attackR: 30,
+            defenseR: 55,
+            speed: 55
+        }
+    },
+
+    copycute: {
+        name: "Copycute",
+        types: ["Spirit", "Beast"],
+        finalEvo: false,
+        weight: 5,
+        height: 30,
+        baseStats: {
+            hp: 90,
+            attack: 65,
+            defense: 85,
+            attackR: 40,
+            defenseR: 85,
+            speed: 65
+        }
+    },
+
+    bunstrocity: {
+        name: "Bunstrocity",
+        types: ["Spirit", "Beast"],
+        otherForms: ["Bunstrocity-Awakened"],
+        weight: 39,
+        height: 60,
+        baseStats: {
+            hp: 120,
+            attack: 85,
+            defense: 115,
+            attackR: 45,
+            defenseR: 110,
+            speed: 50
+        }
+    },
+
+    'bunstrocity-awakened': {
+        name: "Bunstrocity-Awakened",
+        types: ["Spirit", "Beast"],
+        baseSpecies: "Bunstrocity",
+        ability: "Ferocity",
+        item: "Bunstrocity Stitched Heart",
+        weight: 23,
+        height: 75,
+        baseStats: {
+            hp: 85,
+            attack: 140,
+            defense: 85,
+            attackR: 70,
+            defenseR: 85,
+            speed: 135
+        }
+    },
+
     melofin: {
         name: "Melofin",
         types: ["Plant", "Food"],
@@ -13263,6 +13329,17 @@ var moves = {
         contact: true
     },
 
+    lovesickHug: {
+        name: "Lovesick Hug",
+        power: 80,
+        accuracy: 100,
+        type: "Spirit",
+        mr: "Melee",
+        mr1: "Melee Attack",
+        mr2: "Melee Defense",
+        contact: true
+    },
+
     grudge: {
         name: "Grudge",
         power: 75,
@@ -16592,7 +16669,7 @@ var abilities = ["Adipose", "Air Current", "Anti-Paralysis", "Apathetic", "Appar
                  "Faeriebloom", "Faerie Sanctuary", "Thermal Uplift", "Ceasing Light", "Stalwart", "Grave Scrambler", "Siege", "Siegebreaker", "King's Edict", "Slipstream", "Slippery Surface", "Flowbreaker", "Cave Dweller", "Resonance", "Nightstalker", "Umbral Hunger",
                  "Natural Calamity", "Fortuna", "Flow State", "Dishonest", "Salt Safeguard", "Survival Instinct", "Fixation", "Wildfire", "Daybreak", "Nightfall", "Sunbask", "Moonbask", "Incubate", "From the Ashes", "Ripening", "Juicy", "Sulfur Soul", "Inert",
                  "Ancient Instinct", "Atavism", "Lunar Eclipse", "Sealkeeper", "Mother's Resolve", "Night Prowler", "Evil Orb", "Gatekeeper", "Three Heads", "Firefighter", "Mana Pool", "Sweet Lure", "Breaking Point", "Food Frenzy", "Spirit Collector", "Masterpiece",
-                 "Primer"];
+                 "Primer", "Overstuffed"];
 
 var typeModAbilities = {
     adipose: {
@@ -16857,4 +16934,4 @@ for (let doo in loomians) {
 
 var sets = [];
 
-var changelog = "Palmtry and its awakening added.";
+var changelog = "Lackaluv line added.";

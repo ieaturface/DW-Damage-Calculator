@@ -297,6 +297,9 @@ let hold2 = document.getElementById("hold2");
 let softWater1 = document.getElementById("softWater1");
 let softWater2 = document.getElementById("softWater2");
 
+let hug1 = document.getElementById("hug1");
+let hug2 = document.getElementById("hug2");
+
 let guardian1 = document.getElementById("guardian1");
 let guardian2 = document.getElementById("guardian2");
 
@@ -473,11 +476,11 @@ function toggleDarkMode() {
 function load() {
     loadDropdowns();
     if (document.cookie != "") {
-        let seenChangelongCookie = getCookie("changelog1").substring(11);
+        let seenChangelongCookie = getCookie("changelog2").substring(11);
         let darkModeCookie = getCookie("darkMode").substring(9);
         if (seenChangelongCookie != "true") {
             alert(changelog);
-            document.cookie = "changelog1=true";
+            document.cookie = "changelog2=true";
         }
         if (darkModeCookie == "true") {
             darkMode.click();
@@ -532,8 +535,8 @@ function saveCookie() {
 
     localStorage.setItem("setData", btoa(encoded));
 
-    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
-    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
+    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
+    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
 
     if (darkMode.checked) {
         document.cookie = "darkMode=true; expires=Mon, 1 Jan 2028 12:00:00 UTC"
@@ -983,15 +986,15 @@ function updateFormat() {
         for (let i = 0; i < collection.length; i++) {
             collection[i].style.display = 'none';
         }
-        field.style.height = "1025px"; // +25 per button
-        fieldTraps.style.height = "50.5%"; // ~+2% per button
+        field.style.height = "1050px"; // +25 per button
+        fieldTraps.style.height = "52%"; // ~+2% per button
     }
     else {
         for (let i = 0; i < collection.length; i++) {
             collection[i].style.display = 'inline-block';
         }
-        field.style.height = "1070px";
-        fieldTraps.style.height = "53%";
+        field.style.height = "1095px";
+        fieldTraps.style.height = "54.5%";
     }    
     update();
 }
@@ -1925,6 +1928,7 @@ function loadStats() {
         let owolspeed = owol1.value;
         multi *= (1 + .25 * owolspeed);
     }
+    else if (ability1 == "Overstuffed") multi *= 0.5;
     if (status1.value == "paralasis" && !firstLoom.types.includes("Spark")) multi *= 0.25;
     if (firstItem == "Enchanted Emerald") multi *= 1.5;
     else if (firstItem == "Evil Red Orb" && firstLoom.name == "Faelixin") multi *= 1.25;
@@ -1981,6 +1985,7 @@ function loadStats() {
         let owolspeed = owol2.value;
         multi *= (1 + .25 * owolspeed);
     }
+    else if (ability2 == "Overstuffed") multi *= 0.5;
     if (status2.value == "paralasis" && !secondLoom.types.includes("Spark")) multi *= 0.25;
     if (secondItem == "Enchanted Emerald") multi *= 1.5;
     else if (secondItem == "Evil Red Orb" && secondLoom.name == "Faelixin") multi *= 1.25;
@@ -4515,7 +4520,8 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
 
     if (((ability2 == "Resilience" || ability2 == "Refreshed Resilience") && effectiveness < 1) ||
         (ability2 == "Kindling" && stat1 == "burned") ||
-        (ability2 == "Faerie Sanctuary" && seeds && !loom1.types.includes("Plant"))) {
+        (ability2 == "Faerie Sanctuary" && seeds && !loom1.types.includes("Plant")) ||
+        (ability2 == "Overstuffed")) {
         multi *= 0.75;
         stuffUsed.ability2 = ability2;
     }
@@ -5053,6 +5059,7 @@ function adjustHP(loom1, loom2, move, hp1, hp2, item, ability, status, second = 
     let charcoil = charcoil2.checked;
     let hold = hold2.checked;
     let softWater = softWater2.checked;
+    let hug = hug2.checked;
     let disease = diseased2.value;
     let aquagel = aquagel2.checked;
     let switchIn = enteredBtl2.checked;
@@ -5076,6 +5083,7 @@ function adjustHP(loom1, loom2, move, hp1, hp2, item, ability, status, second = 
         charcoil = charcoil1.checked;
         hold = hold1.checked;
         softWater = softWater1.checked;
+        hug = hug1.checked;
         disease = diseased1.value;
         aquagel = aquagel1.checked;
         switchIn = enteredBtl1.checked
@@ -5171,7 +5179,11 @@ function adjustHP(loom1, loom2, move, hp1, hp2, item, ability, status, second = 
         }
         if (softWater) {
             newHP -= Math.floor(hp1 * 1 / 16 * multi);
-            hazardString += "life roots recovery and "
+            hazardString += "life roots recovery and ";
+        }
+        if (hug) {
+            newHP -= Math.floor(hp1 * 1 / 8 * multi);
+            hazardString += "lovesick hug recovery and ";
         }
         if (item == "Kindled Heart") {
             newHP -= Math.floor(hp1 * (20 - 4 * (counter - 1)) / 100 * multi);
