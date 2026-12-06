@@ -987,7 +987,7 @@ var loomians = {
             hp: 80,
             attack: 80,
             defense: 57,
-            attackR: 120,
+            attackR: 130,
             defenseR: 90,
             speed: 85
         }
@@ -1005,8 +1005,8 @@ var loomians = {
             hp: 80,
             attack: 90,
             defense: 92,
-            attackR: 135,
-            defenseR: 95,
+            attackR: 141,
+            defenseR: 103,
             speed: 106
         }
     },
@@ -3472,11 +3472,11 @@ var loomians = {
         item: "Junipyro Berry",
         baseStats: {
             hp: 90,
-            attack: 80,
+            attack: 65,
             defense: 97,
-            attackR: 126,
+            attackR: 136,
             defenseR: 92,
-            speed: 100
+            speed: 105
         }
     },
 
@@ -3755,11 +3755,11 @@ var loomians = {
         item: "Fancyoon Boa",
         baseStats: {
             hp: 80,
-            attack: 140,
+            attack: 100,
             defense: 110,
-            attackR: 80,
+            attackR: 140,
             defenseR: 110,
-            speed: 85
+            speed: 65
         }
     },
 
@@ -3787,8 +3787,8 @@ var loomians = {
         baseStats: {
             hp: 100,
             attack: 50,
-            defense: 60,
-            attackR: 100,
+            defense: 65,
+            attackR: 105,
             defenseR: 125,
             speed: 50
         }
@@ -3801,11 +3801,11 @@ var loomians = {
         height: 42,
         baseStats: {
             hp: 90,
-            attack: 110,
+            attack: 115,
             defense: 85,
             attackR: 65,
             defenseR: 70,
-            speed: 65
+            speed: 70
         }
     },
 
@@ -5473,8 +5473,8 @@ var loomians = {
             attack: 83,
             defense: 83,
             attackR: 83,
-            defenseR: 93,
-            speed: 73
+            defenseR: 83,
+            speed: 83
         }
     },
 
@@ -6111,11 +6111,11 @@ var loomians = {
         height: 37,
         baseStats: {
             hp: 83,
-            attack: 103,
-            defense: 113,
-            attackR: 73,
+            attack: 63,
+            defense: 83,
+            attackR: 113,
             defenseR: 73,
-            speed: 67
+            speed: 97
         }
     },
 
@@ -6235,11 +6235,11 @@ var loomians = {
         weight: 16,
         height: 31,
         baseStats: {
-            hp: 75,
+            hp: 70,
             attack: 105,
-            defense: 80,
-            attackR: 85,
-            defenseR: 80,
+            defense: 75,
+            attackR: 100,
+            defenseR: 75,
             speed: 95
         }
     },
@@ -6266,9 +6266,9 @@ var loomians = {
         height: 31,
         baseStats: {
             hp: 75,
-            attack: 65,
+            attack: 55,
             defense: 70,
-            attackR: 95,
+            attackR: 105,
             defenseR: 90,
             speed: 125
         }
@@ -6502,7 +6502,7 @@ var loomians = {
             attack: 125,
             defense: 120,
             attackR: 50,
-            defenseR: 70,
+            defenseR: 78,
             speed: 50
         }
     },
@@ -7901,9 +7901,9 @@ var loomians = {
         height: 87,
         baseStats: {
             hp: 85,
-            attack: 85,
+            attack: 95,
             defense: 140,
-            attackR: 85,
+            attackR: 75,
             defenseR: 140,
             speed: 5
         }
@@ -9205,9 +9205,9 @@ var loomians = {
         height: 65,
         baseStats: {
             hp: 80,
-            attack: 120,
+            attack: 130,
             defense: 85,
-            attackR: 90,
+            attackR: 80,
             defenseR: 85,
             speed: 115
         }
@@ -9467,10 +9467,10 @@ var loomians = {
         weight: 9,
         height: 24,
         baseStats: {
-            hp: 65,
+            hp: 75,
             attack: 115,
             defense: 100,
-            attackR: 80,
+            attackR: 70,
             defenseR: 100,
             speed: 30
         }
@@ -10391,7 +10391,7 @@ var moves = {
 
     burnout: {
         name: "Burnout",
-        power: 130,
+        power: 120,
         accuracy: 90,
         type: "Fire",
         mr: "Magic",
@@ -10401,7 +10401,7 @@ var moves = {
 
     boilingPoint: {
         name: "Boiling Point",
-        power: 75,
+        power: 85,
         accuracy: 100,
         type: "Fire",
         mr: "Magic",
@@ -10645,7 +10645,7 @@ var moves = {
 
     hotpot: {
         name: "Hotpot",
-        power: 95,
+        power: 90,
         accuracy: 100,
         type: "Fire",
         mr: "Melee",
@@ -10983,13 +10983,13 @@ var moves = {
 
     flowerFrisbee: {
         name: "Flower Frisbee",
-        power: 80,
+        power: 60,
         accuracy: 100,
         type: "Plant",
         mr: "Magic",
         mr1: "Ranged Attack",
         mr2: "Ranged Defense",
-        secondaryEffect: true
+        hits: 1
     },
 
     leafTornado: {
@@ -11035,6 +11035,16 @@ var moves = {
         mr2: "Melee Defense"
     },
 
+    rootOut: {
+        name: "Root Out",
+        power: 120,
+        accuracy: 90,
+        type: "Plant",
+        mr: "Magic",
+        mr1: "Ranged Attack",
+        mr2: "Melee Defense"
+    },
+
     needleSpike: {
         name: "Needle Spike",
         power: 50,
@@ -11058,7 +11068,7 @@ var moves = {
 
     pumpkinSpin: {
         name: "Pumpkin Spin",
-        power: 50,
+        power: 80,
         accuracy: 100,
         type: "Plant",
         mr: "Melee",
@@ -11101,12 +11111,13 @@ var moves = {
 
     slashAndBurn: {
         name: "Slash and Burn",
-        power: 80,
+        power: 20,
         accuracy: 100,
         type: "Plant",
         mr: "Melee",
         mr1: "Melee Attack",
         mr2: "Melee Defense",
+        hits: 2,
         contact: true,
         slash: true,
         secondaryEffect: true
@@ -11499,6 +11510,16 @@ var moves = {
         mr2: "Ranged Defense",
     },
 
+    overwhelmingOutburst: {
+        name: "Overwhelming Outburst",
+        power: 130,
+        accuracy: 85,
+        type: "Beast",
+        mr: "Magic",
+        mr1: "Ranged Attack",
+        mr2: "Ranged Defense",
+    },
+
     doubleBite: {
         name: "Double Bite",
         power: 40,
@@ -11683,12 +11704,14 @@ var moves = {
 
     talonStrike: {
         name: "Talon Strike",
-        power: 95,
+        power: 40,
         accuracy: 90,
         type: "Melee",
         mr: "Melee",
         mr1: "Melee Attack",
         mr2: "Melee Defense",
+        contact: true,
+        priority: true
     },
 
     hitNRun: {
@@ -12068,7 +12091,7 @@ var moves = {
 
     rumblingCharge: {
         name: "Rumbling Charge",
-        power: 50,
+        power: 85,
         accuracy: 100,
         type: "Earth",
         mr: "Melee",
@@ -12111,6 +12134,16 @@ var moves = {
         mr1: "Ranged Attack",
         mr2: "Ranged Defense",
         secondaryEffect: true
+    },
+
+    mentalExorcise: {
+        name: "Mental Exorcise",
+        power: 100,
+        accuracy: 100,
+        type: "Mind",
+        mr: "Magic",
+        mr1: "Ranged Attack",
+        mr2: "Ranged Defense",
     },
 
     teletoss: {
@@ -12455,7 +12488,7 @@ var moves = {
 
     candyCornado: {
         name: "Candy Cornado",
-        power: 80,
+        power: 95,
         accuracy: 95,
         type: "Food",
         mr: "Magic",
@@ -12512,7 +12545,7 @@ var moves = {
 
     lastCourse: {
         name: "Last Course",
-        power: 75,
+        power: 100,
         accuracy: 100,
         type: "Food",
         mr: "Magic",
@@ -12708,6 +12741,18 @@ var moves = {
         secondaryEffect: true
     },
 
+    glimmerWing: {
+        name: "Glimmer Wing",
+        power: 90,
+        accuracy: 100,
+        type: "Light",
+        mr: "Melee",
+        mr1: "Melee Attack",
+        mr2: "Melee Defense",
+        contact: true,
+        drain: 1/2
+    },
+
     blazingComet: {
         name: "Blazing Comet",
         power: 100,
@@ -12757,7 +12802,7 @@ var moves = {
 
     guidingLight: {
         name: "Guiding Light",
-        power: 30,
+        power: 50,
         accuracy: 100,
         type: "Light",
         mr: "Magic",
@@ -12959,7 +13004,7 @@ var moves = {
 
     shardSurge: {
         name: "Shard Surge",
-        power: 80,
+        power: 90,
         accuracy: 100,
         type: "Crystal",
         mr: "Magic",
@@ -12974,7 +13019,7 @@ var moves = {
         type: "Crystal",
         mr: "Magic",
         mr1: "Ranged Attack",
-        mr2: "Ranged Defense"
+        mr2: "Melee Defense"
     },
 
     rupture: {
@@ -13329,6 +13374,17 @@ var moves = {
         contact: true
     },
 
+    soulfulSlam: {
+        name: "Soulful Slam",
+        power: 90,
+        accuracy: 100,
+        type: "Spirit",
+        mr: "Melee",
+        mr1: "Melee Attack",
+        mr2: "Melee Defense",
+        contact: true
+    },
+
     lovesickHug: {
         name: "Lovesick Hug",
         power: 80,
@@ -13418,13 +13474,12 @@ var moves = {
 
     spiritBomb: {
         name: "Spirit Bomb",
-        power: 200,
+        power: 120,
         accuracy: 100,
         type: "Spirit",
         mr: "Magic",
         mr1: "Ranged Attack",
         mr2: "Ranged Defense",
-        selfKO: true
     },
 
     jumpScare: {
@@ -13609,6 +13664,18 @@ var moves = {
         mr1: "Ranged Attack",
         mr2: "Ranged Defense",
         secondaryEffect: true
+    },
+
+    cryoar: {
+        name: "Cryoar",
+        power: 90,
+        accuracy: 100,
+        type: "Ice",
+        mr: "Magic",
+        mr1: "Ranged Attack",
+        mr2: "Ranged Defense",
+        sound: true,
+        drain: 1/2
     },
 
     glacialSiphon: {
@@ -14198,6 +14265,17 @@ var moves = {
         secondaryEffect: true
     },
 
+    lethalWhip: {
+        name: "Lethal Whip",
+        power: 110,
+        accuracy: 80,
+        type: "Poison",
+        mr: "Melee",
+        mr1: "Melee Attack",
+        mr2: "Melee Defense",
+        contact: true,
+    },
+
     poisonPunch: {
         name: "Poison Punch",
         power: 70,
@@ -14282,13 +14360,12 @@ var moves = {
 
     chemicalBreath: {
         name: "Chemical Breath",
-        power: 80,
+        power: 70,
         accuracy: 100,
         type: "Basic",
         mr: "Magic",
         mr1: "Ranged Attack",
         mr2: "Ranged Defense",
-        secondaryEffect: true
     },
 
     curiousBeam: {
@@ -15857,11 +15934,11 @@ var helmets = {
     'feathered hat': {
         name: "Feathered Hat",
         health: 0,
-        attack: 8,
+        attack: 10,
         defense: 0,
-        mAttack: -8,
-        mDefense: 8,
-        speed: 0,
+        mAttack: 0,
+        mDefense: 10,
+        speed: -10,
     },
 
     'magnificent tophat': {
@@ -16668,8 +16745,8 @@ var abilities = ["Adipose", "Air Current", "Anti-Paralysis", "Apathetic", "Appar
                  "Ultimate Revival", "Sky Deity", "Mistle Kiss", "Evergreen Halo", "Stormfrost", "Cold Circuit", "Sugarsick", "Opposite Day", "Incitement", "Sweet Treat", "Hazardous", "Winter's Blessing", "Luminance", "Static Startle", "Soilbreaker", "Irrigate",
                  "Faeriebloom", "Faerie Sanctuary", "Thermal Uplift", "Ceasing Light", "Stalwart", "Grave Scrambler", "Siege", "Siegebreaker", "King's Edict", "Slipstream", "Slippery Surface", "Flowbreaker", "Cave Dweller", "Resonance", "Nightstalker", "Umbral Hunger",
                  "Natural Calamity", "Fortuna", "Flow State", "Dishonest", "Salt Safeguard", "Survival Instinct", "Fixation", "Wildfire", "Daybreak", "Nightfall", "Sunbask", "Moonbask", "Incubate", "From the Ashes", "Ripening", "Juicy", "Sulfur Soul", "Inert",
-                 "Ancient Instinct", "Atavism", "Lunar Eclipse", "Sealkeeper", "Mother's Resolve", "Night Prowler", "Evil Orb", "Gatekeeper", "Three Heads", "Firefighter", "Mana Pool", "Sweet Lure", "Breaking Point", "Food Frenzy", "Spirit Collector", "Masterpiece",
-                 "Primer", "Overstuffed"];
+                 "Ancient Instinct", "Atavism", "Lunar Eclipse", "Sealkeeper", "Mother's Resolve", "Night Prowler", "Evil Orb", "Underworld Gaze", "Three Heads", "Firefighter", "Mana Pool", "Sweet Lure", "Breaking Point", "Food Frenzy", "Spirit Collector", "Masterpiece",
+                 "Primer", "Overstuffed", "Mournful"];
 
 var typeModAbilities = {
     adipose: {
@@ -16934,4 +17011,4 @@ for (let doo in loomians) {
 
 var sets = [];
 
-var changelog = "Lackaluv line added.";
+var changelog = "Recent balance changes added.";

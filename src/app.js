@@ -189,6 +189,12 @@ let nat2Mod2 = document.getElementById("nat2Mod2");
 let immuneAbilityBoost1 = document.getElementById("immuneBoost1");
 let immuneAbilityBoost2 = document.getElementById("immuneBoost2");
 
+let dataBoost1 = document.getElementById("dataBoost1");
+let dataBoost2 = document.getElementById("dataBoost2");
+
+let para1 = document.getElementById("para1");
+let para2 = document.getElementById("para2");
+
 let rain = document.getElementById("rain");
 let acidRain = document.getElementById("acidRain");
 let chocolateRain = document.getElementById("chocolateRain");
@@ -476,11 +482,11 @@ function toggleDarkMode() {
 function load() {
     loadDropdowns();
     if (document.cookie != "") {
-        let seenChangelongCookie = getCookie("changelog2").substring(11);
+        let seenChangelongCookie = getCookie("changelog1").substring(11);
         let darkModeCookie = getCookie("darkMode").substring(9);
         if (seenChangelongCookie != "true") {
             alert(changelog);
-            document.cookie = "changelog2=true";
+            document.cookie = "changelog1=true";
         }
         if (darkModeCookie == "true") {
             darkMode.click();
@@ -535,8 +541,8 @@ function saveCookie() {
 
     localStorage.setItem("setData", btoa(encoded));
 
-    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
-    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
+    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
+    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
 
     if (darkMode.checked) {
         document.cookie = "darkMode=true; expires=Mon, 1 Jan 2028 12:00:00 UTC"
@@ -728,7 +734,7 @@ function update(updatePower = false, updateBaseStats = false) {
         abilityDropdown1.value == "Resentment" || abilityDropdown1.value == "Crowd Support" || abilityDropdown1.value == "Grass Cloak" || abilityDropdown1.value == "Unpredictable" || abilityDropdown1.value == "Glucose Boost" || abilityDropdown1.value == "Grand Entrance" ||
         abilityDropdown1.value == "Looper" || abilityDropdown1.value == "Animosity" || abilityDropdown1.value == "Stimulant" || abilityDropdown1.value == "Sugarsick" || abilityDropdown1.value == "Static Startle" || abilityDropdown1.value == "Stalwart" || abilityDropdown1.value == "Conductor" ||
         abilityDropdown1.value == "Cave Dweller" || abilityDropdown1.value == "Foul Welcome" || abilityDropdown1.value == "Corrosion" || abilityDropdown1.value == "Decay" || abilityDropdown1.value == "Fixation" || abilityDropdown1.value == "Incubate" || abilityDropdown1.value == "From the Ashes" ||
-        abilityDropdown1.value == "Ceasing Light" || abilityDropdown1.value == "Hero Spark" || abilityDropdown1.value == "Revenant" || abilityDropdown1.value == "Mana Pool") {
+        abilityDropdown1.value == "Ceasing Light" || abilityDropdown1.value == "Hero Spark" || abilityDropdown1.value == "Revenant" || abilityDropdown1.value == "Mana Pool" || abilityDropdown1.value == "Underworld Gaze") {
         immuneAbilityBoost1.style.visibility = "visible";
     }
     else {
@@ -742,12 +748,26 @@ function update(updatePower = false, updateBaseStats = false) {
         abilityDropdown2.value == "Resentment" || abilityDropdown2.value == "Crowd Support" || abilityDropdown2.value == "Grass Cloak" || abilityDropdown2.value == "Unpredictable" || abilityDropdown2.value == "Glucose Boost" || abilityDropdown2.value == "Grand Entrance" ||
         abilityDropdown2.value == "Looper" || abilityDropdown2.value == "Animosity" || abilityDropdown2.value == "Stimulant" || abilityDropdown2.value == "Sugarsick" || abilityDropdown2.value == "Static Startle" || abilityDropdown2.value == "Stalwart" || abilityDropdown2.value == "Conductor" ||
         abilityDropdown2.value == "Cave Dweller" || abilityDropdown2.value == "Foul Welcome" || abilityDropdown2.value == "Corrosion" || abilityDropdown2.value == "Decay" || abilityDropdown2.value == "Fixation" || abilityDropdown2.value == "Incubate" || abilityDropdown2.value == "From the Ashes" ||
-        abilityDropdown2.value == "Ceasing Light" || abilityDropdown2.value == "Hero Spark" || abilityDropdown2.value == "Revenant" || abilityDropdown2.value == "Mana Pool") {
+        abilityDropdown2.value == "Ceasing Light" || abilityDropdown2.value == "Hero Spark" || abilityDropdown2.value == "Revenant" || abilityDropdown2.value == "Mana Pool" || abilityDropdown2.value == "Underworld Gaze") {
         immuneAbilityBoost2.style.visibility = "visible";
     }
     else {
         immuneAbilityBoost2.style.visibility = "hidden";
         immuneAbilityBoost2.checked = false;
+    }
+
+    if (item1.value.includes("Data") && firstLoom.name == "Lacergen") {
+        dataBoost1.style.visibility = "visible";
+    } else {
+        dataBoost1.style.visibility = "hidden";
+        dataBoost1.checked = false;
+    }
+
+    if (item2.value.includes("Data") && secondLoom.name == "Lacergen") {
+        dataBoost2.style.visibility = "visible";
+    } else {
+        dataBoost2.style.visibility = "hidden";
+        dataBoost2.checked = false;
     }
 
     if (abilityDropdown1.value == "Mental Momentum" || abilityDropdown1.value == "Chanting" || abilityDropdown1.value == "Split" || abilityDropdown1.value == "Firestarter" ||
@@ -765,16 +785,30 @@ function update(updatePower = false, updateBaseStats = false) {
     }
 
     if (status1.value == "diseased") {
-        diseased1.style.visibility = "visible";
+        diseased1.style.display = "inline";
     } else {
-        diseased1.style.visibility = "hidden";
+        diseased1.style.display = "none";
         diseased1.value = "1/16";
     }
     if (status2.value == "diseased") {
-        diseased2.style.visibility = "visible";
+        diseased2.style.display = "inline";
     } else {
-        diseased2.style.visibility = "hidden";
+        diseased2.style.display = "none";
         diseased2.value = "1/16";
+    }
+
+    if (status1.value == "paralasis") {
+        para1.style.display = "inline";
+    } else {
+        para1.style.display = "none";
+        para1.checked = false;
+    }
+
+    if (status2.value == "paralasis") {
+        para2.style.display = "inline";
+    } else {
+        para2.style.display = "none";
+        para2.checked = false;
     }
 }
 
@@ -914,7 +948,7 @@ $(".moveSelect").change(function() {
         if (doodle.find(".item").val() == "Prize Claw") moveHits = (move.name == "Ferocious Onslaught" ? 4 : 5);
         if (doodle.find(".trait").val() == "Capoeira") moveHits = (move.name == "Ferocious Onslaught" ? 4 : 5);
         moveGroupObj.children(".move-hits").val(moveHits + " hits");
-        if (move.name == "Double Bite" || move.name == "Quad Strike" || move.name == "Cone Cannon" || move.name == "Alloy Missiles" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight" || move.name == "Gatling Gifts") moveGroupObj.children(".move-hits").hide();
+        if (move.name == "Double Bite" || move.name == "Quad Strike" || move.name == "Cone Cannon" || move.name == "Alloy Missiles" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight" || move.name == "Slash and Burn" || move.name == "Gatling Gifts" || move.name == "Flower Frisbee") moveGroupObj.children(".move-hits").hide();
     } else if (move.name == "Tri-Elemental Slash" || move.name == "Phantom Cantrip") {
         moveGroupObj.children(".move-hits").hide();
         moveGroupObj.children(".elemental-slash").show();
@@ -1914,7 +1948,7 @@ function loadStats() {
     multi = 1;
     trueStats1.defR = defR1;
     if (lipid1.checked) multi *= 1.1;
-    if (rain.checked && firstLoom.types.includes("Plant")) multi *= 1.25;
+    if (rain.checked && firstLoom.types.includes("Ice")) multi *= 1.25;
     if (firstItem == "Cursed Cloak" || (firstItem == "Gold Laminate" && firstLoom.finalEvo == false)) multi *= 1.5;
     if (ability1 == "Binary Guard" && remainder1 == "Odd") multi *= 1.2;
     if (flame1.checked) multi *= 1.25;
@@ -1929,7 +1963,7 @@ function loadStats() {
         multi *= (1 + .25 * owolspeed);
     }
     else if (ability1 == "Overstuffed") multi *= 0.5;
-    if (status1.value == "paralasis" && !firstLoom.types.includes("Spark")) multi *= 0.25;
+    if (status1.value == "paralasis" && !firstLoom.types.includes("Spark")) multi *= 0.5;
     if (firstItem == "Enchanted Emerald") multi *= 1.5;
     else if (firstItem == "Evil Red Orb" && firstLoom.name == "Faelixin") multi *= 1.25;
     else if (firstItem == "Evil Orange Orb" && firstLoom.name == "Purrundle") multi *= 1.25; 
@@ -1971,7 +2005,7 @@ function loadStats() {
     multi = 1;
     trueStats2.defR = defR2;
     if (lipid2.checked) multi *= 1.1;
-    if (rain.checked && secondLoom.types.includes("Plant")) multi *= 1.25;
+    if (rain.checked && secondLoom.types.includes("Ice")) multi *= 1.25;
     if (secondItem == "Cursed Cloak" || (secondItem == "Gold Laminate" && secondLoom.finalEvo == false)) multi *= 1.5;
     if (ability2 == "Binary Guard" && remainder2 == "Odd") multi *= 1.2;
     if (flame2.checked) multi *= 1.25;
@@ -1986,7 +2020,7 @@ function loadStats() {
         multi *= (1 + .25 * owolspeed);
     }
     else if (ability2 == "Overstuffed") multi *= 0.5;
-    if (status2.value == "paralasis" && !secondLoom.types.includes("Spark")) multi *= 0.25;
+    if (status2.value == "paralasis" && !secondLoom.types.includes("Spark")) multi *= 0.5;
     if (secondItem == "Enchanted Emerald") multi *= 1.5;
     else if (secondItem == "Evil Red Orb" && secondLoom.name == "Faelixin") multi *= 1.25;
     else if (secondItem == "Evil Orange Orb" && secondLoom.name == "Purrundle") multi *= 1.25; 
@@ -2229,6 +2263,10 @@ function battleAdjustments(move, ability1, ability2, stuffUsed, atk, def, boastA
         if (ability1 == "Ceasing Light" && abilityCheck1 && moveMod < 0) {
             moveMod = 0;
             stuffUsed.ability1 = ability1;
+        }
+        if (ability2 == "Underworld Gaze" && abilityCheck2 && moveMod > 0) {
+            moveMod = 0;
+            stuffUsed.ability2 = ability2;
         }    
         atkStage = (moveMod < 0 ? Math.max(atkStage + moveAdjustmentCount * moveMod, -6) : Math.min(atkStage + moveAdjustmentCount * moveMod, 6));
 
@@ -2290,6 +2328,10 @@ function battleAdjustments(move, ability1, ability2, stuffUsed, atk, def, boastA
         //if (ability1 == "Boast" && move.mr1 == "Melee Attack" && atk.name == "AttackM") moveMod = (atk.atk > boastAttack ? 1 : -1);
 
         if (celebrate.checked && moveMod < 0) moveMod = 0;
+        if (ability2 == "Underworld Gaze" && abilityCheck2 && moveMod > 0) {
+            moveMod = 0;
+            stuffUsed.ability2 = ability2;
+        } 
         atkStage = (moveMod < 0 ? Math.max(atkStage + moveMod, -6) : Math.min(atkStage + moveMod, 6));
         atk.atk = (atkStage < 0 ? Math.floor(baseAttack * (2 / (2 - atkStage))) : Math.floor(baseAttack * ((2 + atkStage) / 2)));
         if (crit && atkStage < 0 && (ability2 != "Fortified" && ability2 != "Winter's Blessing")) atk.atk = baseAttack;
@@ -2328,7 +2370,7 @@ function battleAdjustments(move, ability1, ability2, stuffUsed, atk, def, boastA
 
     //Checking for speed boosting abilities which affect Panic Pounce damage
     if (ability1 == "Accelerate" && move.mr1 == atk.name) {
-        atkStage = Math.min(atkStage + adjustmentCount, 6);
+        atkStage = (ability2 == "Underworld Gaze" && abilityCheck2 ? atkStage : Math.min(atkStage + adjustmentCount, 6));
         atk.atk = (atkStage < 0 ? Math.floor(baseAttack * (2 / (2 - atkStage))) : Math.floor(baseAttack * ((2 + atkStage) / 2)));
         if (crit && atkStage < 0 && (ability2 != "Fortified" && ability2 != "Winter's Blessing")) atk.atk = baseAttack;
         if (firstHit) stuffUsed.ability1 = ability1;
@@ -2356,7 +2398,7 @@ function battleAdjustments(move, ability1, ability2, stuffUsed, atk, def, boastA
     }
 
     //Checks for moves that affect the currently used defensive stat and adjusts subsequent hits' defensive stat
-    if ((move.stat && move.stat.battle == "Defense" && move.stat.stat == def.name && !(move.secondaryEffect && ability1 == "Brute Force")) || (move.name == "Chaotic Bolt" && stat2 == "vulnerable")) {
+    if ((move.stat && move.stat.battle == "Defense" && move.stat.stat == def.name && !(move.secondaryEffect && ability1 == "Confidence")) || (move.name == "Chaotic Bolt" && stat2 == "vulnerable")) {
         moveMod = 0;
         if (move.name == "Chaotic Bolt" && stat2 == "vulnerable") moveMod += (ability2 == "Opposite Day" ? 1 : -1);
         else if (move.stat) moveMod += (ability2 == "Opposite Day" ? move.stat.amount * -1 : move.stat.amount);
@@ -2752,6 +2794,7 @@ function detailedReport() {
     let selfHP = (second ? currentHP2.value : currentHP1.value);
     let maxHP = (second ? hp1 : hp2);
     let myStatus = (second ? status2.value : status1.value);
+    let para = (second ? para2.checked : para1.checked);
     let currStatus = (second ? status1.value : status2.value);
     let statStr = "";
     let statStr2 = " " + currStatus.charAt(0).toUpperCase() + currStatus.slice(1);
@@ -2771,10 +2814,16 @@ function detailedReport() {
         adaptive.mr2 = "Ranged Defense";
         adaptiveResult = "melee";
         atkDef = getTempAtkDef(second, adaptive, abilitys, ability);
-    } else if ((move.name == "Transcendent Power" || move.name == "Lilypad Leap") && gen == "Male") {
+    } else if ((move.name == "Lilypad Leap") && gen == "Male") {
         adaptive.mr = "Melee";
         adaptive.mr1 = "Melee Attack";
         adaptive.mr2 = "Melee Defense";
+        adaptiveResult = "melee";
+        atkDef = getTempAtkDef(second, adaptive, abilitys, ability);
+    } else if ((move.name == "Transcendent Power") && gen == "Male") {
+        adaptive.mr = "Melee";
+        adaptive.mr1 = "Melee Attack";
+        adaptive.mr2 = "Ranged Defense";
         adaptiveResult = "melee";
         atkDef = getTempAtkDef(second, adaptive, abilitys, ability);
     } else if ((move.name == "Talon Strike") && gen == "Male") {
@@ -2799,7 +2848,14 @@ function detailedReport() {
             adaptive.mr2 = (adaptive.mr2 ? adaptive.mr2 : move.mr2);
         } atkDef = getTempAtkDef(second, adaptive, abilitys, ability);
     } if (!atkDef) atkDef = getTempAtkDef(second, move, abilitys, ability);
-    if ((move.mr == "Melee" && myStatus == "burned" && !firstLoom.types.includes("Fire") && !(adaptiveResult && adaptiveResult == "ranged")) || (move.mr == "Magic" && myStatus == "cursed" && !(adaptiveResult && adaptiveResult == "melee")) || (myStatus == "frozen" && icyFloor.checked && !firstLoom.types.includes("Ice"))) statStr = " " + myStatus.charAt(0).toUpperCase() + myStatus.slice(1);
+    if ((move.mr == "Melee" && myStatus == "burned" && !(adaptiveResult && adaptiveResult == "ranged")) || 
+        (move.mr == "Magic" && myStatus == "cursed" && !(adaptiveResult && adaptiveResult == "melee")) || 
+        (myStatus == "frozen" && icyFloor.checked) ||
+        (myStatus == "paralasis" && para)) {
+        statStr = " " + myStatus.charAt(0).toUpperCase() + myStatus.slice(1);
+        if ((statStr == " Burned" && firstLoom.types.includes("Fire")) || (statStr == " Cursed" && firstLoom.types.includes("Spirit")) || (statStr == " Frozen" && firstLoom.types.includes("Ice")) || (statStr == " Paralasis" && firstLoom.types.includes("Spark"))) statStr = "";
+        else if (statStr == " Paralasis") statStr = " Paralyzed";
+    }
     if (statStr2 == " Healthy" || (statStr2 == " Burned" && secondLoom.types.includes("Fire")) || (statStr2 == " Paralasis" && secondLoom.types.includes("Spark")) || ((statStr2 == " Poisoned" || statStr2 == " Diseased") && secondLoom.types.includes("Poison")) || (statStr2 == " Frozen" && secondLoom.types.includes("Ice"))) statStr2 = "";
     else if (statStr2 == " Paralasis") statStr2 = " Paralyzed";
     let atkPlus = "";
@@ -2928,7 +2984,7 @@ function detailedReport() {
             tempDef = tempDef + atkEV2.value + " " + defPlus + "Atk";           
         } 
     }
-    else if ((move.mr2 == "Melee Defense" && adaptiveResult != "magical") || (move.name == "Fatal Flaw" && stats2.defR > stats2.def) || ((move.name == "Transcendent Power" || move.name == "Lilypad Leap") && adaptiveResult == "melee")) {
+    else if ((move.mr2 == "Melee Defense" && !((move.name == "Transcendent Power" && adaptiveResult == "melee") || adaptiveResult == "magical")) || (move.name == "Fatal Flaw" && stats2.defR > stats2.def) || ((move.name == "Lilypad Leap") && adaptiveResult == "melee")) {
         if ((atkDef.defense.posNat == "defense" && atkDef.defense.mod1 > 0) || (atkDef.defense.negNat == "defense" && atkDef.defense.mod2 > 0)) {
             defPlus = "+";
         }
@@ -2944,7 +3000,7 @@ function detailedReport() {
             tempDef = tempDef + defEV2.value + " " + defPlus + "Def";           
         } 
     }
-    else if (move.mr2 == "Ranged Defense" || (move.name == "Adaptive Assault" && firstLoom.baseStats.attackR > firstLoom.baseStats.attack) || (move.name == "Talon Strike" && adaptiveResult == "magical")) {
+    else if (move.mr2 == "Ranged Defense" || (move.name == "Adaptive Assault" && firstLoom.baseStats.attackR > firstLoom.baseStats.attack) || (move.name == "Talon Strike" && adaptiveResult == "magical") || (move.name == "Transcendent Power" && adaptiveResult == "melee")) {
         if ((atkDef.defense.posNat == "mDefense" && atkDef.defense.mod1 > 0) || (atkDef.defense.negNat == "mDefense" && atkDef.defense.mod2 > 0)) {
             defPlus = "+";
         }
@@ -3070,7 +3126,7 @@ function detailedReport() {
         }
     }
 
-    if (abilitys == "Gatekeeper" && switchIn && !(ability == "Direct Combatant" || ability == "Impervious" || ability == "Nullcoat")) addedDmg += 12.5; 
+    //if (abilitys == "Gatekeeper" && switchIn && !(ability == "Direct Combatant" || ability == "Impervious" || ability == "Nullcoat")) addedDmg += 12.5; 
     let tickDamage = adjustHP(firstLoom, secondLoom, move, maxHP, selfHP, item, ability, currStatus, second, turnCount, "OHKO")[0];
     tickDamage = tickDamage + Math.floor(maxHP * addedDmg / 100);
     hazardStr = adjustHP(firstLoom, secondLoom, move, hp, selfHP, item, ability, currStatus, second, turnCount, "OHKO")[1];
@@ -3284,8 +3340,8 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     let tempDef;
     let tempStats;
     if (hits && !hitConfirmer) hits = hits.charAt(0);
-    let gen1 = gender1.value;
-    let gen2 = gender2.value;
+    let gen1 = (second == false ? gender1.value : gender2.value);
+    let gen2 = (second == false ? gender2.value : gender1.value);
     let stats1;
     let stats2;
     let boosts1;
@@ -3330,8 +3386,11 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     let primalRage = (second == false ? primalRage1.checked : primalRage2.checked);
     let stat1 = (second == false ? status1.value : status2.value);
     let stat2 = (second == false ? status2.value : status1.value);
+    let para = (second == false ? para1.checked : para2.checked);
     let itemA = (second == false ? item1.value : item2.value);
     let itemB = (second == false ? item2.value : item1.value);
+    let data1 = (second == false ? dataBoost1.checked : dataBoost2.checked);
+    let data2 = (second == false ? dataBoost2.checked : dataBoost1.checked);
     let tempItem;
     let isDouble = (singleDouble.value == "singles" ? false : true);
     let guardian = (second == false ? guardian2.checked : guardian1.checked);
@@ -3462,7 +3521,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
             adaptive.mr2 = "Ranged Defense";
         }
         tempStats = getTempAtkDef(second, adaptive, ability1, ability2);
-    } else if (move.name == "Transcendent Power" || move.name == "Lilypad Leap") {
+    } else if (move.name == "Lilypad Leap") {
         if (gen1 == "Male") {
             adaptive.mr = "Melee";
             adaptive.mr1 = "Melee Attack";
@@ -3471,6 +3530,17 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
             adaptive.mr = "Magic";
             adaptive.mr1 = "Ranged Attack";
             adaptive.mr2 = "Ranged Defense";
+        }
+        tempStats = getTempAtkDef(second, adaptive, ability1, ability2);
+    } else if (move.name == "Transcendent Power") {
+        if (gen1 == "Male") {
+            adaptive.mr = "Melee";
+            adaptive.mr1 = "Melee Attack";
+            adaptive.mr2 = "Ranged Defense";
+        } else {
+            adaptive.mr = "Magic";
+            adaptive.mr1 = "Ranged Attack";
+            adaptive.mr2 = "Melee Defense";
         }
         tempStats = getTempAtkDef(second, adaptive, ability1, ability2);
     } else if (move.name == "Talon Strike") {
@@ -3490,6 +3560,13 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         adaptive.mr2 = "Ranged Defense";
         tempStats = getTempAtkDef(second, adaptive, ability1, ability2);
         tempType = "Poison";
+    } else if (move.name == "Slash and Burn" && hitConfirmer) {
+        adaptive.mr = "Magic";
+        adaptive.mr1 = "Ranged Attack";
+        adaptive.mr2 = "Ranged Defense";
+        tempStats = getTempAtkDef(second, adaptive, ability1, ability2);
+        tempType = "Fire"
+        tempPower = 50;
     } if (ability1 == "Mixed Bag") {
         if (theStats1.atk > theStats1.atkR) {
             adaptive.mr = (adaptive.mr ? adaptive.mr : move.mr);
@@ -3723,7 +3800,6 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     }
 
     if ((((move.name == "Retribution" || move.name == "Counter Punch") && parseInt(stats1.spd) < parseInt(stats2.spd) && !btl1)) ||
-       (move.name == "Last Course" && btl2 && withoutSlapDown)||
        ((move.name == "Hex" || move.name == "Hexblade" || move.name == "Hex Punch") && stat2 != "healthy") ||
         ((move.name == "Soulfire" || move.name == "Phantom Rush") && stat2 == "cursed") ||
         (move.name == "Just Desserts" && stats1.hpPercent < 50) ||
@@ -3741,7 +3817,8 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         ((move.name == "Razor Momentum" && parseInt(stats1.spd) > parseInt(stats2.spd) && !btl1)) ||
         (move.name == "Gleamspire" && celebrate.checked) ||
         (move.name == "Pyroclast" && (itemA == "None" || (!withoutSlapDown && itemA == "Fire Taffy"))) ||
-        ((move.name == "Wind Shear" && (parseInt(stats1.spd) > parseInt(stats2.spd) || btl1)))) {
+        ((move.name == "Wind Shear" && (parseInt(stats1.spd) > parseInt(stats2.spd) || btl1))) ||
+        (move.name == "Last Course" && btl2 && withoutSlapDown)) {
         multi *= 1.5;
         powerCheck *= 1.5;
         stuffUsed.extra1 += " (" + (tempPower * 1.5) + " BP)";
@@ -3935,8 +4012,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     }
 
     if ((ability1 == "Courteous" && tempPower >= 100) ||
-        (ability1 == "Brainwash" && !(loom1.types.includes("Mind"))) ||
-        (ability1 == "Sulfur Soul" && move.selfKO)) {
+        (ability1 == "Brainwash" && !(loom1.types.includes("Mind")))) {
         multi *= 0.75;
         stuffUsed.ability1 = ability1;
     }
@@ -4034,9 +4110,9 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     if (itemA == "Bell Jelly" && !move.hits && ability1 != "Tri-Snake" && !(ability1 == "Jab Cross" && move.punch)) {
         multi *= 0.6;
     }
-    /*if (foulHit) {
+    if (stat1 == "paralasis" && para) {
         multi *= 0.25;
-    }*/
+    }
 
     if (itemB != "None" && move.knockOff && (withoutSlapDown || ability2 == "Ward") && !(itemB.includes(loom2.name) || loom2.name.includes("-Awakened") || (loom2.name == "Lacergen" && itemB.includes("Data"))
        || (itemB == "Surge DNA" && loom2.name == "Velocivult") || (itemB == "Ember DNA" && loom2.name == "Volcanaur") || (itemB == "Spore DNA" && loom2.name == "Trithorn") || (itemB == "Virus DNA" && loom2.name == "Myphoxic"))) {
@@ -4089,7 +4165,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         multi *= 1.3;
         stuffUsed.weather += " in Darkness Expansion";
     }
-    if (darkExpansion.checked && tempType == "Light" && withoutSlapDown) {
+    if (darkExpansion.checked && tempType == "Light" && (withoutSlapDown || ability2 == "Lunarc")) {
         multi *= 0.5;
         stuffUsed.weather += " in Darkness Expansion";
     }
@@ -4324,7 +4400,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         }
         else multi *= 0.5;
     }
-    if (types[types2.primary.toLowerCase()].immunities.includes(tempType.toLowerCase()) && !((((ability1 == "Grounded" && immuneBoostCheck1) || itemB == "Heavy Blanket") && loom2.types.includes("Air"))) && !(ability1 == "Barkenstein" && (tempType == "Melee" || tempType == "Basic") && types2.primary == "Spirit") && !(move.name == "Breakneck Blitz" && types2.primary == "Earth") && !((loom2.types.includes("Metal") || loom2.types.includes("Crystal")) && tempType == "Poison" && acidRain.checked)) {
+    if (types[types2.primary.toLowerCase()].immunities.includes(tempType.toLowerCase()) && !((((ability1 == "Grounded" && immuneBoostCheck1) || itemB == "Heavy Blanket") && loom2.types.includes("Air"))) && !(ability1 == "Barkenstein" && (tempType == "Melee" || tempType == "Basic") && types2.primary == "Spirit") && !(move.name == "Breakneck Blitz" && types2.primary == "Earth") && !((loom2.types.includes("Metal") || loom2.types.includes("Crystal")) && tempType == "Poison" && acidRain.checked) && !(move.name == "Mental Exorcise" && types2.primary == "Dark")) {
         /*if (ability2 == "Spiteful") {
             multi *= 2;
             spiteWeak *= 2;
@@ -4333,7 +4409,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         }
         else */multi *= 0;
     }
-    if (types2.secondary != "None" && types[types2.secondary.toLowerCase()].immunities.includes(tempType.toLowerCase()) && !((((ability1 == "Grounded" && immuneBoostCheck1) || itemB == "Heavy Blanket") && loom2.types.includes("Air"))) && !(ability1 == "Barkenstein" && (tempType == "Melee" || tempType == "Basic") && types2.secondary == "Spirit") && !(move.name == "Breakneck Blitz" && types2.secondary == "Earth") && !((loom2.types.includes("Metal") || loom2.types.includes("Crystal")) && tempType == "Poison" && acidRain.checked)) {
+    if (types2.secondary != "None" && types[types2.secondary.toLowerCase()].immunities.includes(tempType.toLowerCase()) && !((((ability1 == "Grounded" && immuneBoostCheck1) || itemB == "Heavy Blanket") && loom2.types.includes("Air"))) && !(ability1 == "Barkenstein" && (tempType == "Melee" || tempType == "Basic") && types2.secondary == "Spirit") && !(move.name == "Breakneck Blitz" && types2.secondary == "Earth") && !((loom2.types.includes("Metal") || loom2.types.includes("Crystal")) && tempType == "Poison" && acidRain.checked) && !(move.name == "Mental Exorcise" && types2.secondary == "Dark")) {
         /*if (ability2 == "Spiteful") {
             multi *= 2;
             spiteWeak *= 2;
@@ -4458,6 +4534,11 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         stuffUsed.ability1 = ability1;
     }
 
+    if (data1 && loom1.name == "Lacergen") {
+        multi *= 1.1;
+        stuffUsed.extra1 += " (Supercharged)";
+    }
+
     if (itemB.includes(tempType) && itemB.includes("Candy Cube") && (withoutSlapDown || ability2 == "Everlasting") && !foulHit) {
         multi *= 0.5;
         stuffUsed.item2 = itemB;
@@ -4473,7 +4554,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         let rawOffense = normieStats2.atk;
         rawOffense = Math.max(normieStats2.atk, normieStats2.atkR);
         if (rawDefense > rawOffense) {
-            multi *= 1.2;
+            multi *= 1.3;
             stuffUsed.ability1 = ability1;
         }
     }
@@ -4483,7 +4564,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         let rawOffense = normieStats1.atk;
         rawOffense = Math.max(normieStats1.atk, normieStats1.atkR);
         if (rawOffense >= rawDefense) {
-            multi *= 0.8;
+            multi *= 0.7;
             stuffUsed.ability2 = ability2;
         }
     }
@@ -4672,14 +4753,15 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     let multiDmg = 0;
     if (move.hits && !hitConfirmer) {
         hits = hits.charAt(0);
-        if (move.name == "Double Bite" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight") hits = 2;
+        if (move.name == "Double Bite" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight" || move.name == "Slash and Burn") hits = 2;
         if (move.name == "Cone Cannon" || move.name == "Alloy Missiles") hits = 3;
         if (move.name == "Quad Strike") hits = 4;
         if (move.name == "Gatling Gifts") hits = 5;
+        if (move.name == "Flower Frisbee") hits = (garden.checked ? 2 : 1);
         for (let i = 0; i < hits - 1; i++) {
             multiHits.push(getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemental, swarm, snowball, true, level, ul, second, detailed, false));
         }
-        stuffUsed.extra1 += " (" + hits + " hits)";
+        stuffUsed.extra1 += " (" + hits + (hits > 1 ? " hits)" : " hit)");
         multiHits.forEach(num => multiDmg += num);
     }
 
@@ -4707,7 +4789,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     if (detailed && !hitConfirmer) {
         let numb;
         if (move.hits) {
-            if (move.name == "Double Bite" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight") hits = 2;
+            if (move.name == "Double Bite" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight" || move.name == "Slash and Burn") hits = 2;
             if (move.name == "Quad Strike") hits = 4;
         }
         for (let i = 0.9; i < 1.11; i += 0.01) {
@@ -5114,7 +5196,7 @@ function adjustHP(loom1, loom2, move, hp1, hp2, item, ability, status, second = 
         }
     }
 
-    if (otherAbility == "Gatekeeper" && switchIn && !(ability == "Direct Combatant" || ability == "Impervious" || ability == "Nullcoat")) hazardString += "the gatekeeper's toll and ";
+    //if (otherAbility == "Gatekeeper" && switchIn && !(ability == "Direct Combatant" || ability == "Impervious" || ability == "Nullcoat")) hazardString += "the gatekeeper's toll and ";
 
     if (onlyIncludeIceTrap) {
         hazardString = hazardString.substr(0, hazardString.length - 5);
