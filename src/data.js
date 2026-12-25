@@ -8980,6 +8980,121 @@ var loomians = {
         }
     },
 
+    blockyro: {
+        name: "Blockyro",
+        types: ["Ice"],
+        ability: "Fortified",
+        finalEvo: false,
+        weight: 41,
+        height: 24,
+        baseStats: {
+            hp: 60,
+            attack: 55,
+            defense: 60,
+            attackR: 55,
+            defenseR: 60,
+            speed: 30
+        }
+    },
+
+    monumyst: {
+        name: "Monumyst",
+        types: ["Ice"],
+        otherForms: ["Monumyst-Narwhal", "Monumyst-Snake"],
+        ability: "Living Sculpture",
+        weight: 181,
+        height: 66,
+        baseStats: {
+            hp: 85,
+            attack: 125,
+            defense: 80,
+            attackR: 50,
+            defenseR: 75,
+            speed: 95
+        }
+    },
+
+    'monumyst-narwhal': {
+        name: "Monumyst-Narwhal",
+        types: ["Ice"],
+        baseSpecies: "Monumyst",
+        ability: "Living Sculpture",
+        weight: 181,
+        height: 66,
+        baseStats: {
+            hp: 85,
+            attack: 50,
+            defense: 80,
+            attackR: 125,
+            defenseR: 90,
+            speed: 80
+        }
+    },
+
+    'monumyst-snake': {
+        name: "Monumyst-Snake",
+        types: ["Ice"],
+        baseSpecies: "Monumyst",
+        ability: "Living Sculpture",
+        weight: 181,
+        height: 66,
+        baseStats: {
+            hp: 85,
+            attack: 50,
+            defense: 105,
+            attackR: 50,
+            defenseR: 105,
+            speed: 115
+        }
+    },
+
+    shrubby: {
+        name: "Shrubby",
+        types: ["Plant", "Basic"],
+        finalEvo: false,
+        weight: 5,
+        height: 14,
+        baseStats: {
+            hp: 55,
+            attack: 60,
+            defense: 60,
+            attackR: 35,
+            defenseR: 55,
+            speed: 35
+        }
+    },
+
+    pineuki: {
+        name: "Pineuki",
+        types: ["Plant", "Basic"],
+        finalEvo: false,
+        weight: 27,
+        height: 34,
+        baseStats: {
+            hp: 75,
+            attack: 90,
+            defense: 80,
+            attackR: 45,
+            defenseR: 75,
+            speed: 50
+        }
+    },
+
+    festireutes: {
+        name: "Festireutes",
+        types: ["Plant", "Basic"],
+        weight: 118,
+        height: 70,
+        baseStats: {
+            hp: 95,
+            attack: 115,
+            defense: 100,
+            attackR: 60,
+            defenseR: 90,
+            speed: 65
+        }
+    },
+
     koriyu: {
         name: "Koriyu",
         types: ["Ice", "Dark"],
@@ -11207,6 +11322,17 @@ var moves = {
         mr2: "Melee Defense",
         contact: true,
         secondaryEffect: true
+    },
+
+    'timber!': {
+        name: "Timber!",
+        power: 80,
+        accuracy: 100,
+        type: "Plant",
+        mr: "Melee",
+        mr1: "Melee Attack",
+        mr2: "Melee Defense",
+        contact: true,
     },
 
     electrify: {
@@ -16801,7 +16927,7 @@ var abilities = ["Adipose", "Air Current", "Anti-Paralysis", "Apathetic", "Appar
                  "Faeriebloom", "Faerie Sanctuary", "Thermal Uplift", "Ceasing Light", "Stalwart", "Grave Scrambler", "Siege", "Siegebreaker", "King's Edict", "Slipstream", "Slippery Surface", "Flowbreaker", "Cave Dweller", "Resonance", "Nightstalker", "Umbral Hunger",
                  "Natural Calamity", "Fortuna", "Flow State", "Dishonest", "Salt Safeguard", "Survival Instinct", "Fixation", "Wildfire", "Daybreak", "Nightfall", "Sunbask", "Moonbask", "Incubate", "From the Ashes", "Ripening", "Juicy", "Sulfur Soul", "Inert",
                  "Ancient Instinct", "Atavism", "Lunar Eclipse", "Sealkeeper", "Mother's Resolve", "Night Prowler", "Evil Orb", "Underworld Gaze", "Three Heads", "Firefighter", "Mana Pool", "Sweet Lure", "Breaking Point", "Food Frenzy", "Spirit Collector", "Masterpiece",
-                 "Primer", "Overstuffed", "Mournful", "Three Voices", "Rescue Dog"];
+                 "Primer", "Overstuffed", "Mournful", "Three Voices", "Rescue Dog", "Living Sculpture"];
 
 var typeModAbilities = {
     adipose: {
@@ -17066,4 +17192,4 @@ for (let doo in loomians) {
 
 var sets = [];
 
-var changelog = "Chocowoof and Carolell added.";
+var changelog = "Holiday Doodles added.";
