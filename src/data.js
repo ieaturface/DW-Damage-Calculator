@@ -9057,6 +9057,36 @@ var loomians = {
         }
     },
 
+    chocowoof: {
+        name: "Chocowoof",
+        types: ["Food", "Beast"],
+        weight: 109,
+        height: 72,
+        baseStats: {
+            hp: 110,
+            attack: 75,
+            defense: 125,
+            attackR: 60,
+            defenseR: 80,
+            speed: 100
+        }
+    },
+
+    carolell: {
+        name: "Carolell",
+        types: ["Light", "Basic"],
+        weight: 68,
+        height: 60,
+        baseStats: {
+            hp: 85,
+            attack: 55,
+            defense: 75,
+            attackR: 125,
+            defenseR: 95,
+            speed: 115
+        }
+    },
+
     kitave: {
         name: "Kitave",
         types: ["Basic"],
@@ -11042,7 +11072,7 @@ var moves = {
         type: "Plant",
         mr: "Magic",
         mr1: "Ranged Attack",
-        mr2: "Melee Defense"
+        mr2: "Ranged Defense"
     },
 
     needleSpike: {
@@ -12564,7 +12594,6 @@ var moves = {
         stat: {amount: -1, battle: "Offense", stat: "AttackR"}
     },
 
-
     heckle: {
         name: "Heckle",
         power: 50,
@@ -12575,6 +12604,19 @@ var moves = {
         mr2: "Melee Defense",
         contact: true,
         secondaryEffect: true
+    },
+
+    cocoaCuddle: {
+        name: "Cocoa Cuddle",
+        power: 70,
+        accuracy: 100,
+        type: "Food",
+        mr: "Melee",
+        mr1: "Melee Defense",
+        mr2: "Melee Defense",
+        contact: true,
+        drain: 1/4,
+        typeModifier: { type: "Ice", modifier: 2 }
     },
 
     takeout: {
@@ -12851,6 +12893,19 @@ var moves = {
         mr: "Magic",
         mr1: "Ranged Attack",
         mr2: "Ranged Defense"
+    },
+
+    'three-part carol': {
+        name: "Three-Part Carol",
+        power: 30,
+        accuracy: 100,
+        type: "Light",
+        mr: "Magic",
+        mr1: "Ranged Attack",
+        mr2: "Ranged Defense",
+        secondaryEffect: true,
+        sound: true,
+        hits: 3
     },
 
     continuousSheen: {
@@ -16746,7 +16801,7 @@ var abilities = ["Adipose", "Air Current", "Anti-Paralysis", "Apathetic", "Appar
                  "Faeriebloom", "Faerie Sanctuary", "Thermal Uplift", "Ceasing Light", "Stalwart", "Grave Scrambler", "Siege", "Siegebreaker", "King's Edict", "Slipstream", "Slippery Surface", "Flowbreaker", "Cave Dweller", "Resonance", "Nightstalker", "Umbral Hunger",
                  "Natural Calamity", "Fortuna", "Flow State", "Dishonest", "Salt Safeguard", "Survival Instinct", "Fixation", "Wildfire", "Daybreak", "Nightfall", "Sunbask", "Moonbask", "Incubate", "From the Ashes", "Ripening", "Juicy", "Sulfur Soul", "Inert",
                  "Ancient Instinct", "Atavism", "Lunar Eclipse", "Sealkeeper", "Mother's Resolve", "Night Prowler", "Evil Orb", "Underworld Gaze", "Three Heads", "Firefighter", "Mana Pool", "Sweet Lure", "Breaking Point", "Food Frenzy", "Spirit Collector", "Masterpiece",
-                 "Primer", "Overstuffed", "Mournful"];
+                 "Primer", "Overstuffed", "Mournful", "Three Voices", "Rescue Dog"];
 
 var typeModAbilities = {
     adipose: {
@@ -17011,4 +17066,4 @@ for (let doo in loomians) {
 
 var sets = [];
 
-var changelog = "Recent balance changes added.";
+var changelog = "Chocowoof and Carolell added.";

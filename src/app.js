@@ -482,11 +482,11 @@ function toggleDarkMode() {
 function load() {
     loadDropdowns();
     if (document.cookie != "") {
-        let seenChangelongCookie = getCookie("changelog1").substring(11);
+        let seenChangelongCookie = getCookie("changelog2").substring(11);
         let darkModeCookie = getCookie("darkMode").substring(9);
         if (seenChangelongCookie != "true") {
             alert(changelog);
-            document.cookie = "changelog1=true";
+            document.cookie = "changelog2=true";
         }
         if (darkModeCookie == "true") {
             darkMode.click();
@@ -541,8 +541,8 @@ function saveCookie() {
 
     localStorage.setItem("setData", btoa(encoded));
 
-    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
-    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
+    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
+    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
 
     if (darkMode.checked) {
         document.cookie = "darkMode=true; expires=Mon, 1 Jan 2028 12:00:00 UTC"
@@ -734,7 +734,7 @@ function update(updatePower = false, updateBaseStats = false) {
         abilityDropdown1.value == "Resentment" || abilityDropdown1.value == "Crowd Support" || abilityDropdown1.value == "Grass Cloak" || abilityDropdown1.value == "Unpredictable" || abilityDropdown1.value == "Glucose Boost" || abilityDropdown1.value == "Grand Entrance" ||
         abilityDropdown1.value == "Looper" || abilityDropdown1.value == "Animosity" || abilityDropdown1.value == "Stimulant" || abilityDropdown1.value == "Sugarsick" || abilityDropdown1.value == "Static Startle" || abilityDropdown1.value == "Stalwart" || abilityDropdown1.value == "Conductor" ||
         abilityDropdown1.value == "Cave Dweller" || abilityDropdown1.value == "Foul Welcome" || abilityDropdown1.value == "Corrosion" || abilityDropdown1.value == "Decay" || abilityDropdown1.value == "Fixation" || abilityDropdown1.value == "Incubate" || abilityDropdown1.value == "From the Ashes" ||
-        abilityDropdown1.value == "Ceasing Light" || abilityDropdown1.value == "Hero Spark" || abilityDropdown1.value == "Revenant" || abilityDropdown1.value == "Mana Pool" || abilityDropdown1.value == "Underworld Gaze") {
+        abilityDropdown1.value == "Ceasing Light" || abilityDropdown1.value == "Hero Spark" || abilityDropdown1.value == "Revenant" || abilityDropdown1.value == "Mana Pool" || abilityDropdown1.value == "Underworld Gaze" || abilityDropdown1.value == "Three Voices") {
         immuneAbilityBoost1.style.visibility = "visible";
     }
     else {
@@ -748,7 +748,7 @@ function update(updatePower = false, updateBaseStats = false) {
         abilityDropdown2.value == "Resentment" || abilityDropdown2.value == "Crowd Support" || abilityDropdown2.value == "Grass Cloak" || abilityDropdown2.value == "Unpredictable" || abilityDropdown2.value == "Glucose Boost" || abilityDropdown2.value == "Grand Entrance" ||
         abilityDropdown2.value == "Looper" || abilityDropdown2.value == "Animosity" || abilityDropdown2.value == "Stimulant" || abilityDropdown2.value == "Sugarsick" || abilityDropdown2.value == "Static Startle" || abilityDropdown2.value == "Stalwart" || abilityDropdown2.value == "Conductor" ||
         abilityDropdown2.value == "Cave Dweller" || abilityDropdown2.value == "Foul Welcome" || abilityDropdown2.value == "Corrosion" || abilityDropdown2.value == "Decay" || abilityDropdown2.value == "Fixation" || abilityDropdown2.value == "Incubate" || abilityDropdown2.value == "From the Ashes" ||
-        abilityDropdown2.value == "Ceasing Light" || abilityDropdown2.value == "Hero Spark" || abilityDropdown2.value == "Revenant" || abilityDropdown2.value == "Mana Pool" || abilityDropdown2.value == "Underworld Gaze") {
+        abilityDropdown2.value == "Ceasing Light" || abilityDropdown2.value == "Hero Spark" || abilityDropdown2.value == "Revenant" || abilityDropdown2.value == "Mana Pool" || abilityDropdown2.value == "Underworld Gaze" || abilityDropdown2.value == "Three Voices") {
         immuneAbilityBoost2.style.visibility = "visible";
     }
     else {
@@ -948,7 +948,7 @@ $(".moveSelect").change(function() {
         if (doodle.find(".item").val() == "Prize Claw") moveHits = (move.name == "Ferocious Onslaught" ? 4 : 5);
         if (doodle.find(".trait").val() == "Capoeira") moveHits = (move.name == "Ferocious Onslaught" ? 4 : 5);
         moveGroupObj.children(".move-hits").val(moveHits + " hits");
-        if (move.name == "Double Bite" || move.name == "Quad Strike" || move.name == "Cone Cannon" || move.name == "Alloy Missiles" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight" || move.name == "Slash and Burn" || move.name == "Gatling Gifts" || move.name == "Flower Frisbee") moveGroupObj.children(".move-hits").hide();
+        if (move.name == "Double Bite" || move.name == "Quad Strike" || move.name == "Cone Cannon" || move.name == "Alloy Missiles" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight" || move.name == "Slash and Burn" || move.name == "Gatling Gifts" || move.name == "Flower Frisbee" || move.name == "Three-Part Carol") moveGroupObj.children(".move-hits").hide();
     } else if (move.name == "Tri-Elemental Slash" || move.name == "Phantom Cantrip") {
         moveGroupObj.children(".move-hits").hide();
         moveGroupObj.children(".elemental-slash").show();
@@ -3868,7 +3868,8 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
        (ability1 == "The Fungus" && move.drain) || 
        (ability1 == "Paper Cut" && stat2 == "vulnerable") ||
        (ability1 == "Confidence" && move.secondaryEffect) ||
-       (ability1 == "Mana Pool" && immuneBoostCheck1 && withoutSlapDown && !foulHit)) {
+       (ability1 == "Mana Pool" && immuneBoostCheck1 && withoutSlapDown && !foulHit) ||
+       (ability1 == "Three Voices" && move.sound && immuneBoostCheck1)) {
         multi *= 1.3;
         stuffUsed.ability1 = ability1;
     }
@@ -4754,7 +4755,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
     if (move.hits && !hitConfirmer) {
         hits = hits.charAt(0);
         if (move.name == "Double Bite" || move.name == "Zeppelin Zap" || move.name == "Bite and Blight" || move.name == "Slash and Burn") hits = 2;
-        if (move.name == "Cone Cannon" || move.name == "Alloy Missiles") hits = 3;
+        if (move.name == "Cone Cannon" || move.name == "Alloy Missiles" || move.name == "Three-Part Carol") hits = 3;
         if (move.name == "Quad Strike") hits = 4;
         if (move.name == "Gatling Gifts") hits = 5;
         if (move.name == "Flower Frisbee") hits = (garden.checked ? 2 : 1);
