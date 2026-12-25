@@ -3870,7 +3870,7 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
        (ability1 == "Paper Cut" && stat2 == "vulnerable") ||
        (ability1 == "Confidence" && move.secondaryEffect) ||
        (ability1 == "Mana Pool" && immuneBoostCheck1 && withoutSlapDown && !foulHit) ||
-       (ability1 == "Three Voices" && move.sound && immuneBoostCheck1)) {
+       (ability1 == "Three Voices" && move.sound && immuneBoostCheck1 && withoutSlapDown)) {
         multi *= 1.3;
         stuffUsed.ability1 = ability1;
     }
