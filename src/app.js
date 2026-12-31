@@ -4420,7 +4420,8 @@ function getMultiplier(loom1, loom2, move, movePower, crit, repeat, hits, elemen
         }
         else */multi *= 0;
     }
-    if ((loom2.types.includes("Metal") || loom2.types.includes("Crystal")) && tempType == "Poison" && acidRain) {
+    if (((loom2.types.includes("Metal") || loom2.types.includes("Crystal")) && tempType == "Poison" && acidRain) ||
+        (loom2.types.includes("Dark") && move.name == "Mental Exorcise")) {
         multi *= 0.5;
     }    
     if (itemB == "Jetpack" && tempType == "Earth" && withoutSlapDown) {
